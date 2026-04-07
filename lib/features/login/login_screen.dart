@@ -107,7 +107,10 @@ class LoginScreen extends StatelessWidget {
                           width: double.infinity,
                           height: 56.h,
                           child: ElevatedButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              Navigator.pushReplacementNamed(context, AppRoutes.mainLayout);
+
+                            },
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppColors.primaryGreen,
                               shape: RoundedRectangleBorder(
@@ -142,7 +145,6 @@ class LoginScreen extends StatelessWidget {
                         ),
                         SizedBox(height: 10.h),
 
-                        // زرار جوجل في الـ Login
                         SocialAuthButton(onPressed: () {}),
                       ],
                     ),

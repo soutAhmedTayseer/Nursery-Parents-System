@@ -4,12 +4,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nursery_parents_system/features/main_layout/presentation/cubit/main_layout_cubit.dart';
 import 'package:nursery_parents_system/features/main_layout/presentation/cubit/main_layout_state.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../home/presentation/screens/home_screen.dart';
 
 class MainLayoutScreen extends StatelessWidget {
   const MainLayoutScreen({super.key});
 
   final List<Widget> screens = const [
-    Center(child: Text('Home Screen')),
+    HomeScreen(),
     Center(child: Text('History Screen')),
     Center(child: Text('Billing Screen')),
     Center(child: Text('Profile Screen')),
@@ -72,7 +73,6 @@ class MainLayoutScreen extends StatelessWidget {
     );
   }
 
-  // Custom function to create the Nav Item matching the design (Green circle for active)
   BottomNavigationBarItem _buildNavItem(IconData icon, String label, int index, int currentIndex) {
     bool isActive = index == currentIndex;
     return BottomNavigationBarItem(
