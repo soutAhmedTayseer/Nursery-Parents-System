@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:lottie/lottie.dart';
 import '../../../../core/routes/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../cubit/splash_cubit.dart';
@@ -19,31 +21,37 @@ class SplashScreen extends StatelessWidget {
           }
         },
         child: Scaffold(
-          backgroundColor: AppColors.splashBackground,
+          backgroundColor: AppColors.background,
           body: Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Image.asset(
-                  'assets/images/kiddie_logo.png',
-                  width: 150,
-                  errorBuilder: (context, error, stackTrace) => const Icon(Icons.image_not_supported, size: 100),
+                Lottie.asset(
+                  'assets/animations/splash.json',
+                  width: 420.w,
+                  height: 420.w,
+                  fit: BoxFit.contain,
+                  repeat: false,
                 ),
-                const SizedBox(height: 32),
-                const Text(
+
+                SizedBox(height: 16.h),
+
+                Text(
                   'Kiddie Jungle',
                   style: TextStyle(
-                    fontSize: 32,
+                    fontSize: 32.sp,
                     fontWeight: FontWeight.w800,
                     color: AppColors.textPrimary,
                     fontFamily: 'Nunito',
                   ),
                 ),
-                const SizedBox(height: 8),
-                const Text(
+
+                SizedBox(height: 8.h),
+
+                Text(
                   'CURATED CARE',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 12.sp,
                     letterSpacing: 3.0,
                     fontWeight: FontWeight.w500,
                     color: AppColors.textSecondary,
