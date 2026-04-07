@@ -1,30 +1,40 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'core/routes/app_router.dart';
 import 'core/routes/app_routes.dart';
-import 'features/splash/presentation/view/splash_screen.dart';
 
-void main() {
-  runApp(const MyApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(MyApp(appRouter: AppRouter()));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final AppRouter appRouter;
+
+  const MyApp({super.key, required this.appRouter});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Kiddie Jungle',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFFCF9F4)),
-        useMaterial3: true,
-        fontFamily: 'Nunito',
-      ),
-      initialRoute: AppRoutes.splash,
-      routes: {
-        AppRoutes.splash: (context) => const SplashScreen(),
-        AppRoutes.login: (context) => const Scaffold(
-              body: Center(child: Text('Login Screen (To be implemented)')),
+    return ScreenUtilInit(
+      designSize: const Size(402, 844),
+      minTextAdapt: true,
+      splitScreenMode: true,
+      builder: (_, child) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'Kiddie Jungle',
+
+          theme: ThemeData(
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: const Color(0xFFFCF9F4),
             ),
+            useMaterial3: true,
+            fontFamily: 'Nunito',
+          ),
+
+          onGenerateRoute: appRouter.generateRoute,
+          initialRoute: AppRoutes.splash,
+        );
       },
     );
   }
