@@ -28,34 +28,10 @@ class SplashScreen extends StatelessWidget {
               children: [
                 Lottie.asset(
                   'assets/animations/splash.json',
-                  width: 420.w,
-                  height: 420.w,
+                  width: 7200.w,
+                  height: 720.w,
                   fit: BoxFit.contain,
                   repeat: false,
-                ),
-
-                SizedBox(height: 16.h),
-
-                Text(
-                  'Kiddie Jungle',
-                  style: TextStyle(
-                    fontSize: 32.sp,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.textPrimary,
-                    fontFamily: 'Nunito',
-                  ),
-                ),
-
-                SizedBox(height: 8.h),
-
-                Text(
-                  'CURATED CARE',
-                  style: TextStyle(
-                    fontSize: 12.sp,
-                    letterSpacing: 3.0,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.textSecondary,
-                  ),
                 ),
               ],
             ),
