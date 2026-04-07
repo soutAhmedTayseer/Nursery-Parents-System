@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nursery_parents_system/features/main_layout/presentation/cubit/main_layout_cubit.dart';
 import 'package:nursery_parents_system/features/main_layout/presentation/cubit/main_layout_state.dart';
+import 'package:nursery_parents_system/features/main_layout/presentation/widgets/custom_bottom_nav_bar.dart';
+import 'package:nursery_parents_system/features/main_layout/presentation/widgets/global_app_bar.dart';
+import 'package:nursery_parents_system/features/main_layout/presentation/widgets/main_drawer.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../home/presentation/screens/home_screen.dart';
+
 
 class MainLayoutScreen extends StatelessWidget {
   const MainLayoutScreen({super.key});
@@ -13,7 +16,6 @@ class MainLayoutScreen extends StatelessWidget {
     HomeScreen(),
     Center(child: Text('History Screen')),
     Center(child: Text('Billing Screen')),
-    Center(child: Text('Profile Screen')),
   ];
 
   @override
@@ -25,71 +27,16 @@ class MainLayoutScreen extends StatelessWidget {
           final cubit = context.read<MainLayoutCubit>();
           return Scaffold(
             backgroundColor: AppColors.background,
+            appBar: const GlobalAppBar(),
+            drawer: const MainDrawer(),
             body: IndexedStack(
               index: cubit.currentIndex,
               children: screens,
             ),
-            bottomNavigationBar: Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(32.r),
-                  topRight: Radius.circular(32.r),
-                ),
-                boxShadow: [
-                  BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 20, offset: const Offset(0, -5)),
-                ],
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(32.r),
-                  topRight: Radius.circular(32.r),
-                ),
-                child: BottomNavigationBar(
-                  currentIndex: cubit.currentIndex,
-                  onTap: (index) => cubit.changeIndex(index),
-                  type: BottomNavigationBarType.fixed,
-                  backgroundColor: Colors.white,
-                  showSelectedLabels: true,
-                  showUnselectedLabels: true,
-                  selectedItemColor: AppColors.darkGreen,
-                  unselectedItemColor: Colors.grey,
-                  selectedFontSize: 10.sp,
-                  unselectedFontSize: 10.sp,
-                  selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold),
-                  elevation: 0,
-                  items: [
-                    _buildNavItem(Icons.home_filled, 'Home', 0, cubit.currentIndex),
-                    _buildNavItem(Icons.history, 'History', 1, cubit.currentIndex),
-                    _buildNavItem(Icons.receipt_long, 'Billing', 2, cubit.currentIndex),
-                    _buildNavItem(Icons.person_outline, 'Profile', 3, cubit.currentIndex),
-                  ],
-                ),
-              ),
-            ),
+            bottomNavigationBar: const CustomBottomNavBar(),
           );
         },
       ),
-    );
-  }
-
-  BottomNavigationBarItem _buildNavItem(IconData icon, String label, int index, int currentIndex) {
-    bool isActive = index == currentIndex;
-    return BottomNavigationBarItem(
-      icon: Container(
-        margin: EdgeInsets.only(bottom: 4.h, top: 8.h),
-        padding: EdgeInsets.all(8.w),
-        decoration: BoxDecoration(
-          color: isActive ? AppColors.darkGreen : Colors.transparent,
-          shape: BoxShape.circle,
-        ),
-        child: Icon(
-          icon,
-          color: isActive ? Colors.white : Colors.grey,
-          size: 24.w,
-        ),
-      ),
-      label: label,
     );
   }
 }

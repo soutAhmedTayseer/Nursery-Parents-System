@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../widgets/active_subscription_card.dart';
-import '../../widgets/home_app_bar.dart';
 import '../../widgets/kid_selector_pill.dart';
 import '../../widgets/live_timer_section.dart';
 import '../../widgets/live_updates_section.dart';
@@ -19,8 +18,6 @@ class HomeScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            SizedBox(height: 16.h),
-            const HomeAppBar(),
             SizedBox(height: 24.h),
             const KidSelectorPill(),
             SizedBox(height: 32.h),

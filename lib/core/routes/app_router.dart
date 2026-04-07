@@ -16,6 +16,13 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => const RegisterScreen());
       case AppRoutes.mainLayout:
         return MaterialPageRoute(builder: (_) => const MainLayoutScreen());
+      case AppRoutes.profile:
+        return MaterialPageRoute(
+          builder: (_) => Scaffold(
+            appBar: AppBar(title: const Text('Profile Screen')),
+            body: const Center(child: Text('Profile Content Here')),
+          ),
+        );
       default:
         return null;
     }
