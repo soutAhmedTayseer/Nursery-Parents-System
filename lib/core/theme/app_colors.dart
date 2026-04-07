@@ -11,4 +11,7 @@ class AppColors {
   static const Color primaryGreen = Color(0xFF6B9B64);
   static const Color inputBackground = Color(0xFFEBE9E0);
   static const Color brownLink = Color(0xFF8B5A42);
+
+  static const Color darkGreen = Color(0xFF2E6135);
+  static const Color lightOrange = Color(0xFFF6D8C2);
 }

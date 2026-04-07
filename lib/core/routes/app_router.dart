@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../features/login/login_screen.dart';
+import '../../features/main_layout/main_layout_screen.dart';
 import '../../features/register/register_screen.dart';
 import 'app_routes.dart';
 import '../../features/splash/presentation/view/splash_screen.dart';
@@ -13,6 +14,8 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => const LoginScreen());
       case AppRoutes.register:
         return MaterialPageRoute(builder: (_) => const RegisterScreen());
+      case AppRoutes.mainLayout:
+        return MaterialPageRoute(builder: (_) => const MainLayoutScreen());
       default:
         return null;
     }
