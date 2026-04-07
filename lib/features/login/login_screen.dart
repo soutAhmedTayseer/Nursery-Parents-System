@@ -3,7 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nursery_parents_system/features/login/presentation/cubit/login_cubit.dart';
 import 'package:nursery_parents_system/features/login/presentation/cubit/login_state.dart';
-import 'package:nursery_parents_system/features/login/presentation/widgets/custom_text_field.dart';
+import 'package:nursery_parents_system/core/widgets/custom_text_field.dart';
+import 'package:nursery_parents_system/core/widgets/social_auth_button.dart'; // Import for Google Button
+import 'package:nursery_parents_system/core/routes/app_routes.dart'; // Import for Routing
 import '../../../../core/theme/app_colors.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -138,6 +140,10 @@ class LoginScreen extends StatelessWidget {
                             ),
                           ),
                         ),
+                        SizedBox(height: 10.h),
+
+                        // زرار جوجل في الـ Login
+                        SocialAuthButton(onPressed: () {}),
                       ],
                     ),
                   ),
@@ -160,7 +166,10 @@ class LoginScreen extends StatelessWidget {
                   ),
                   SizedBox(height: 20.h),
                   TextButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      // الانتقال لشاشة الـ Register
+                      Navigator.pushReplacementNamed(context, AppRoutes.register);
+                    },
                     child: Text(
                       'Join the Wilderness Family',
                       style: TextStyle(
