@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../core/routes/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 
 class MainDrawer extends StatelessWidget {
@@ -17,10 +18,35 @@ class MainDrawer extends StatelessWidget {
             child: Center(
               child: Text(
                 'Menu',
-                style: TextStyle(color: Colors.white, fontSize: 24.sp, fontWeight: FontWeight.bold),
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 24.sp,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ),
+          ListTile(
+            leading: Icon(Icons.person_add_alt_1, color: AppColors.darkGreen),
+            title: Text(
+              'Enroll a Child',
+              style: TextStyle(
+                fontSize: 16.sp,
+                fontWeight: FontWeight.w600,
+                color: AppColors.textPrimary,
+              ),
+            ),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.pushNamed(
+                context,
+                AppRoutes.enrollChild,
+              );
+            },
+          ),
+
+          const Divider(),
+
           _buildDrawerItem(context, Icons.settings, 'Settings'),
           _buildDrawerItem(context, Icons.notifications, 'Notifications'),
           _buildDrawerItem(context, Icons.help_outline, 'Support'),
@@ -32,7 +58,12 @@ class MainDrawer extends StatelessWidget {
     );
   }
 
-  Widget _buildDrawerItem(BuildContext context, IconData icon, String title, {bool isLogout = false}) {
+  Widget _buildDrawerItem(
+    BuildContext context,
+    IconData icon,
+    String title, {
+    bool isLogout = false,
+  }) {
     return ListTile(
       leading: Icon(icon, color: isLogout ? Colors.red : AppColors.darkGreen),
       title: Text(
@@ -44,8 +75,7 @@ class MainDrawer extends StatelessWidget {
         ),
       ),
       onTap: () {
-        Navigator.pop(context); // قفل الـ Drawer الأول
-        // التحويل لشاشة Placeholder
+        Navigator.pop(context);
         Navigator.push(
           context,
           MaterialPageRoute(

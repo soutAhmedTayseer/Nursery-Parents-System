@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../features/enrollment/presentation/screens/enroll_child_screen.dart';
 import '../../features/login/login_screen.dart';
 import '../../features/main_layout/main_layout_screen.dart';
 import '../../features/register/register_screen.dart';
@@ -23,6 +24,8 @@ class AppRouter {
             body: const Center(child: Text('Profile Content Here')),
           ),
         );
+      case AppRoutes.enrollChild:
+        return MaterialPageRoute(builder: (_) => const EnrollmentScreen());
       default:
         return null;
     }
