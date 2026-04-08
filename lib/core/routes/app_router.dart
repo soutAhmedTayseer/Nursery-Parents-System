@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nursery_parents_system/features/profile/presentation/screens/profile_screen.dart';
 import '../../features/enrollment/presentation/screens/enroll_child_screen.dart';
 import '../../features/login/login_screen.dart';
 import '../../features/main_layout/main_layout_screen.dart';
@@ -18,12 +19,8 @@ class AppRouter {
       case AppRoutes.mainLayout:
         return MaterialPageRoute(builder: (_) => const MainLayoutScreen());
       case AppRoutes.profile:
-        return MaterialPageRoute(
-          builder: (_) => Scaffold(
-            appBar: AppBar(title: const Text('Profile Screen')),
-            body: const Center(child: Text('Profile Content Here')),
-          ),
-        );
+        return MaterialPageRoute(builder: (_) => const ProfileScreen());
+
       case AppRoutes.enrollChild:
         return MaterialPageRoute(builder: (_) => const EnrollmentScreen());
       default:
