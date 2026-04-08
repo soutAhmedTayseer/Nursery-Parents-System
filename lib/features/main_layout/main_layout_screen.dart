@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:nursery_parents_system/features/billing/presentation/screens/billing_screen.dart';
 import 'package:nursery_parents_system/features/main_layout/presentation/cubit/main_layout_cubit.dart';
 import 'package:nursery_parents_system/features/main_layout/presentation/cubit/main_layout_state.dart';
 import 'package:nursery_parents_system/features/main_layout/presentation/widgets/custom_bottom_nav_bar.dart';
@@ -16,7 +17,7 @@ class MainLayoutScreen extends StatelessWidget {
   final List<Widget> screens = const [
     HomeScreen(),
     HistoryScreen(),
-    Center(child: Text('Billing Screen')),
+    BillingScreen(),
   ];
 
   @override
