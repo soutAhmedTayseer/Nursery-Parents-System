@@ -10,10 +10,10 @@ import '../../../../core/theme/app_colors.dart';
 import '../history/presentation/screens/history_screen.dart';
 import '../home/presentation/screens/home_screen.dart';
 
-
 class MainLayoutScreen extends StatelessWidget {
   const MainLayoutScreen({super.key});
 
+  // رجعناهم 3 شاشات فقط
   final List<Widget> screens = const [
     HomeScreen(),
     HistoryScreen(),
@@ -35,7 +35,7 @@ class MainLayoutScreen extends StatelessWidget {
               index: cubit.currentIndex,
               children: screens,
             ),
-            bottomNavigationBar: const CustomBottomNavBar(),
+            bottomNavigationBar: const CustomBottomNavBar(), // هترجع الـ 3 أزرار زي ما كانت
           );
         },
       ),
