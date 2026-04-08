@@ -6,6 +6,7 @@ import 'package:nursery_parents_system/features/main_layout/presentation/widgets
 import 'package:nursery_parents_system/features/main_layout/presentation/widgets/global_app_bar.dart';
 import 'package:nursery_parents_system/features/main_layout/presentation/widgets/main_drawer.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../history/presentation/screens/history_screen.dart';
 import '../home/presentation/screens/home_screen.dart';
 
 
@@ -14,7 +15,7 @@ class MainLayoutScreen extends StatelessWidget {
 
   final List<Widget> screens = const [
     HomeScreen(),
-    Center(child: Text('History Screen')),
+    HistoryScreen(),
     Center(child: Text('Billing Screen')),
   ];
 
