@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -36,7 +37,7 @@ class ActiveSubscriptionCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Active Subscription',
+                    'home_active_subscription_title'.tr(),
                     style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
                   ),
                   Text(
@@ -72,7 +73,7 @@ class ActiveSubscriptionCard extends StatelessWidget {
                   backgroundColor: AppColors.darkGreen,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
                 ),
-                child: Text('Manage Plan', style: TextStyle(fontSize: 12.sp, color: Colors.white)),
+                child: Text('home_manage_plan_button'.tr(), style: TextStyle(fontSize: 12.sp, color: Colors.white)),
               ),
             ],
           ),

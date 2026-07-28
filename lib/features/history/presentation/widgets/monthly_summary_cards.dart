@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -23,7 +24,7 @@ class MonthlySummaryCards extends StatelessWidget {
                 Icon(Icons.access_time, color: AppColors.darkGreen, size: 24.w),
                 SizedBox(height: 12.h),
                 Text('84h', style: TextStyle(fontSize: 32.sp, fontWeight: FontWeight.bold, color: AppColors.darkGreen)),
-                Text('Monthly Total', style: TextStyle(fontSize: 12.sp, color: AppColors.darkGreen, fontWeight: FontWeight.w500)),
+                Text('history_monthly_total_label'.tr(), style: TextStyle(fontSize: 12.sp, color: AppColors.darkGreen, fontWeight: FontWeight.w500)),
               ],
             ),
           ),
@@ -43,7 +44,7 @@ class MonthlySummaryCards extends StatelessWidget {
                 Icon(Icons.error_outline, color: const Color(0xFFBF360C), size: 24.w),
                 SizedBox(height: 12.h),
                 Text('+4h', style: TextStyle(fontSize: 32.sp, fontWeight: FontWeight.bold, color: const Color(0xFFBF360C))),
-                Text('Overtime', style: TextStyle(fontSize: 12.sp, color: const Color(0xFFBF360C), fontWeight: FontWeight.w500)),
+                Text('history_overtime_card_label'.tr(), style: TextStyle(fontSize: 12.sp, color: const Color(0xFFBF360C), fontWeight: FontWeight.w500)),
               ],
             ),
           ),

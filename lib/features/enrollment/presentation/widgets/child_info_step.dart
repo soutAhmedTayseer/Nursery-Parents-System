@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'enrollment_text_field.dart';
@@ -11,22 +12,22 @@ class ChildInfoStep extends StatelessWidget {
     return ListView(
       padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 20.h),
       children: [
-        SectionHeader(icon: Icons.face, title: 'Child Info', bgColor: Colors.green.shade100, iconColor: Colors.green.shade800),
-        const EnrollmentTextField(label: 'Childs Name In Full', hintText: 'Leo Alexander Woods'),
+        SectionHeader(icon: Icons.face, title: 'enrollment_section_child_info'.tr(), bgColor: Colors.green.shade100, iconColor: Colors.green.shade800),
+        EnrollmentTextField(label: 'enrollment_label_child_name'.tr(), hintText: 'enrollment_hint_child_name'.tr()),
         Row(
           children: [
-            const Expanded(child: EnrollmentTextField(label: 'Date of Birth', hintText: 'mm/dd/yyyy')),
+            Expanded(child: EnrollmentTextField(label: 'enrollment_label_dob'.tr(), hintText: 'enrollment_hint_dob'.tr())),
             SizedBox(width: 16.w),
-            const Expanded(child: EnrollmentTextField(label: 'Nationality', hintText: 'British')),
+            Expanded(child: EnrollmentTextField(label: 'enrollment_label_nationality'.tr(), hintText: 'enrollment_hint_nationality'.tr())),
           ],
         ),
-        const EnrollmentTextField(
-          label: 'Allergies',
-          hintText: 'None known. Please list food or environmental sensitivities...',
+        EnrollmentTextField(
+          label: 'enrollment_label_allergies'.tr(),
+          hintText: 'enrollment_hint_allergies'.tr(),
           isHighlight: true,
         ),
-        const EnrollmentTextField(label: 'Religion', hintText: 'Optional'),
-        const EnrollmentTextField(label: 'Home Address', hintText: 'Full residential address'),
+        EnrollmentTextField(label: 'enrollment_label_religion'.tr(), hintText: 'enrollment_hint_religion'.tr()),
+        EnrollmentTextField(label: 'enrollment_label_home_address'.tr(), hintText: 'enrollment_hint_home_address'.tr()),
       ],
     );
   }

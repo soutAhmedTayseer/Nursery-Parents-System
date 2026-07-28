@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -29,7 +30,7 @@ class LocationMapCard extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Nursery Location', style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
+                  Text('profile_nursery_location_title'.tr(), style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
                   SizedBox(height: 2.h),
                   Text('Oakwood Grove, 122 Willow Lane', style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary)),
                 ],
@@ -73,7 +74,7 @@ class LocationMapCard extends StatelessWidget {
                     decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20.r)),
                     child: Row(
                       children: [
-                        Text('Open in Maps', style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
+                        Text('profile_open_in_maps'.tr(), style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
                         SizedBox(width: 4.w),
                         Icon(Icons.open_in_new, size: 14.w, color: AppColors.textPrimary),
                       ],

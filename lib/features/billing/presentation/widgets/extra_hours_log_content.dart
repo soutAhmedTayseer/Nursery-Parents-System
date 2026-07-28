@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -50,7 +51,7 @@ class ExtraHoursLogContent extends StatelessWidget {
                 Text('70', style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold, color: Colors.red.shade700)),
                 Text('AED', style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.bold, color: Colors.red.shade700)),
                 SizedBox(height: 2.h),
-                Text('Pending', style: TextStyle(fontSize: 10.sp, color: Colors.grey.shade500)),
+                Text('billing_status_pending'.tr(), style: TextStyle(fontSize: 10.sp, color: Colors.grey.shade500)),
               ],
             ),
           ],
@@ -72,7 +73,7 @@ class ExtraHoursLogContent extends StatelessWidget {
               SizedBox(width: 12.w),
               Expanded(
                 child: Text(
-                  'Overtime is calculated at 35 AED per hour or part thereof after the scheduled pickup time.',
+                  'billing_extra_hours_note'.tr(),
                   style: TextStyle(fontSize: 11.sp, color: AppColors.textSecondary, height: 1.5),
                 ),
               ),

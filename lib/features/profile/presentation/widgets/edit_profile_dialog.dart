@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -46,7 +47,7 @@ class _EditProfileDialogState extends State<EditProfileDialog> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Edit Profile', style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
+            Text('profile_edit_title'.tr(), style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
             SizedBox(height: 24.h),
 
             // Profile Picture Section with Camera Icon
@@ -73,11 +74,11 @@ class _EditProfileDialogState extends State<EditProfileDialog> {
             SizedBox(height: 24.h),
 
             // Input Fields
-            _buildTextField('Full Name', nameController, Icons.person_outline),
+            _buildTextField('register_full_name_label'.tr(), nameController, Icons.person_outline),
             SizedBox(height: 16.h),
-            _buildTextField('Email Address', emailController, Icons.email_outlined),
+            _buildTextField('profile_email_address_label'.tr(), emailController, Icons.email_outlined),
             SizedBox(height: 16.h),
-            _buildTextField('Mobile Number', phoneController, Icons.phone_outlined),
+            _buildTextField('profile_mobile_number_label'.tr(), phoneController, Icons.phone_outlined),
             SizedBox(height: 32.h),
 
             // Action Buttons
@@ -86,7 +87,7 @@ class _EditProfileDialogState extends State<EditProfileDialog> {
                 if (state is ProfileEditSuccess) {
                   Navigator.pop(context); // إغلاق الـ Dialog عند النجاح
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Profile updated successfully!'), backgroundColor: Colors.green),
+                    SnackBar(content: Text('profile_update_success_message'.tr()), backgroundColor: Colors.green),
                   );
                 }
               },
@@ -98,7 +99,7 @@ class _EditProfileDialogState extends State<EditProfileDialog> {
                     Expanded(
                       child: TextButton(
                         onPressed: isLoading ? null : () => Navigator.pop(context),
-                        child: Text('Cancel', style: TextStyle(color: Colors.grey.shade600, fontSize: 16.sp, fontWeight: FontWeight.bold)),
+                        child: Text('profile_cancel_button'.tr(), style: TextStyle(color: Colors.grey.shade600, fontSize: 16.sp, fontWeight: FontWeight.bold)),
                       ),
                     ),
                     Expanded(
@@ -119,7 +120,7 @@ class _EditProfileDialogState extends State<EditProfileDialog> {
                         ),
                         child: isLoading
                             ? SizedBox(width: 20.w, height: 20.w, child: const CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                            : Text('Save', style: TextStyle(color: Colors.white, fontSize: 16.sp, fontWeight: FontWeight.bold)),
+                            : Text('profile_save_button'.tr(), style: TextStyle(color: Colors.white, fontSize: 16.sp, fontWeight: FontWeight.bold)),
                       ),
                     ),
                   ],

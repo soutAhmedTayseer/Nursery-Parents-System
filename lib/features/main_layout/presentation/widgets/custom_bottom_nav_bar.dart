@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -37,9 +38,9 @@ class CustomBottomNavBar extends StatelessWidget {
           elevation: 0,
           // أصبحوا 3 عناصر فقط
           items: [
-            _buildNavItem(Icons.home_filled, 'Home', 0, cubit.currentIndex),
-            _buildNavItem(Icons.history, 'History', 1, cubit.currentIndex),
-            _buildNavItem(Icons.receipt_long, 'Billing', 2, cubit.currentIndex),
+            _buildNavItem(Icons.home_filled, 'nav_home'.tr(), 0, cubit.currentIndex),
+            _buildNavItem(Icons.history, 'nav_history'.tr(), 1, cubit.currentIndex),
+            _buildNavItem(Icons.receipt_long, 'nav_billing'.tr(), 2, cubit.currentIndex),
           ],
         ),
       ),

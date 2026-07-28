@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -42,7 +43,7 @@ class DailyBreakdownCard extends StatelessWidget {
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
                   decoration: BoxDecoration(color: const Color(0xFFFFEBEB), borderRadius: BorderRadius.circular(12.r)),
-                  child: Text('Overtime $overtime', style: TextStyle(fontSize: 10.sp, fontWeight: FontWeight.bold, color: Colors.red.shade700)),
+                  child: Text('history_overtime_label'.tr(namedArgs: {'overtime': overtime!}), style: TextStyle(fontSize: 10.sp, fontWeight: FontWeight.bold, color: Colors.red.shade700)),
                 ),
             ],
           ),
@@ -55,11 +56,11 @@ class DailyBreakdownCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _buildTimeColumn('CLOCK-IN', Icons.login, clockIn, AppColors.darkGreen),
+              _buildTimeColumn('history_clock_in_label'.tr(), Icons.login, clockIn, AppColors.darkGreen),
               _buildDivider(),
-              _buildTimeColumn('CLOCK-OUT', Icons.logout, clockOut, const Color(0xFFB07846)),
+              _buildTimeColumn('history_clock_out_label'.tr(), Icons.logout, clockOut, const Color(0xFFB07846)),
               _buildDivider(),
-              _buildTotalColumn('TOTAL', totalTime),
+              _buildTotalColumn('history_total_label'.tr(), totalTime),
             ],
           ),
         ],

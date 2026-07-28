@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/routes/app_routes.dart';
@@ -17,7 +18,7 @@ class MainDrawer extends StatelessWidget {
             decoration: const BoxDecoration(color: AppColors.darkGreen),
             child: Center(
               child: Text(
-                'Menu',
+                'drawer_menu_title'.tr(),
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 24.sp,
@@ -29,7 +30,7 @@ class MainDrawer extends StatelessWidget {
           ListTile(
             leading: Icon(Icons.person_add_alt_1, color: AppColors.darkGreen),
             title: Text(
-              'Enroll a Child',
+              'drawer_enroll_child'.tr(),
               style: TextStyle(
                 fontSize: 16.sp,
                 fontWeight: FontWeight.w600,
@@ -47,12 +48,12 @@ class MainDrawer extends StatelessWidget {
 
           const Divider(),
 
-          _buildDrawerItem(context, Icons.settings, 'Settings'),
-          _buildDrawerItem(context, Icons.notifications, 'Notifications'),
-          _buildDrawerItem(context, Icons.help_outline, 'Support'),
-          _buildDrawerItem(context, Icons.info_outline, 'About Us'),
+          _buildDrawerItem(context, Icons.settings, 'drawer_settings'.tr()),
+          _buildDrawerItem(context, Icons.notifications, 'drawer_notifications'.tr()),
+          _buildDrawerItem(context, Icons.help_outline, 'drawer_support'.tr()),
+          _buildDrawerItem(context, Icons.info_outline, 'drawer_about_us'.tr()),
           const Divider(),
-          _buildDrawerItem(context, Icons.logout, 'Logout', isLogout: true),
+          _buildDrawerItem(context, Icons.logout, 'drawer_logout'.tr(), isLogout: true),
         ],
       ),
     );
@@ -81,7 +82,7 @@ class MainDrawer extends StatelessWidget {
           MaterialPageRoute(
             builder: (context) => Scaffold(
               appBar: AppBar(title: Text(title)),
-              body: Center(child: Text('$title Screen Placeholder')),
+              body: Center(child: Text('$title${'drawer_placeholder_suffix'.tr()}')),
             ),
           ),
         );

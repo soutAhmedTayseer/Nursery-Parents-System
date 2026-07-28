@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -72,7 +73,7 @@ class ProfileHeaderCard extends StatelessWidget {
                     children: [
                       Icon(Icons.verified, color: AppColors.darkGreen, size: 12.w),
                       SizedBox(width: 4.w),
-                      Text('VERIFIED PARENT', style: TextStyle(fontSize: 10.sp, fontWeight: FontWeight.bold, color: AppColors.darkGreen)),
+                      Text('profile_verified_parent_badge'.tr(), style: TextStyle(fontSize: 10.sp, fontWeight: FontWeight.bold, color: AppColors.darkGreen)),
                     ],
                   ),
                 ),

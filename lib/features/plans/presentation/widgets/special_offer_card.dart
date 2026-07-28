@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -78,7 +79,7 @@ class SpecialOfferCard extends StatelessWidget {
                         padding: EdgeInsets.zero,
                         elevation: 0,
                       ),
-                      child: Text('SELECT', style: TextStyle(fontSize: 10.sp, color: Colors.white, fontWeight: FontWeight.bold)),
+                      child: Text('plans_select_button'.tr(), style: TextStyle(fontSize: 10.sp, color: Colors.white, fontWeight: FontWeight.bold)),
                     ),
                   ],
                 ),

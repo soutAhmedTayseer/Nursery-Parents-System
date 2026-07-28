@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -48,7 +49,7 @@ class DailyPlanTile extends StatelessWidget {
             textBaseline: TextBaseline.alphabetic,
             children: [
               Text(price, style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w900, color: AppColors.textPrimary)),
-              Text(' AED', style: TextStyle(fontSize: 10.sp, color: AppColors.textPrimary, fontWeight: FontWeight.bold)),
+              Text(' ${'common_currency_aed'.tr()}', style: TextStyle(fontSize: 10.sp, color: AppColors.textPrimary, fontWeight: FontWeight.bold)),
             ],
           ),
           SizedBox(width: 12.w),
@@ -60,7 +61,7 @@ class DailyPlanTile extends StatelessWidget {
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.r)),
               elevation: 0,
             ),
-            child: Text('Select Plan', style: TextStyle(fontSize: 11.sp, color: Colors.white, fontWeight: FontWeight.bold)),
+            child: Text('plans_select_plan_button'.tr(), style: TextStyle(fontSize: 11.sp, color: Colors.white, fontWeight: FontWeight.bold)),
           ),
         ],
       ),

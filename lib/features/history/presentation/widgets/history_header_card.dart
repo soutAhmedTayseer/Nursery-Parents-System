@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -27,7 +28,7 @@ class HistoryHeaderCard extends StatelessWidget {
             mainAxisSize: MainAxisSize.min, // بياخد مساحة المحتوى بس
             children: [
               Text(
-                'Select Month',
+                'history_select_month'.tr(),
                 style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
               ),
               SizedBox(height: 16.h),
@@ -86,7 +87,7 @@ class HistoryHeaderCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Viewing records for',
+                'history_viewing_records_for'.tr(),
                 style: TextStyle(
                   fontSize: 12.sp,
                   color: AppColors.textSecondary,

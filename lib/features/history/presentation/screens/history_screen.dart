@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -31,7 +32,7 @@ class HistoryScreen extends StatelessWidget {
                   SizedBox(height: 32.h),
 
                   // Section Title
-                  Text('DAILY BREAKDOWN', style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.bold, color: Colors.grey.shade500, letterSpacing: 1.2)),
+                  Text('history_daily_breakdown_title'.tr(), style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.bold, color: Colors.grey.shade500, letterSpacing: 1.2)),
                   SizedBox(height: 16.h),
 
                   // الليست المفصلة باستخدام الـ Reusable Component

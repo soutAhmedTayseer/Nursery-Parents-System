@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -24,7 +25,7 @@ class PlansScreen extends StatelessWidget {
             icon: Icon(Icons.arrow_back, color: AppColors.darkGreen, size: 24.w),
             onPressed: () => Navigator.pop(context),
           ),
-          title: Text('Subscriptions & Offers', style: TextStyle(color: AppColors.textPrimary, fontSize: 20.sp, fontWeight: FontWeight.bold)),
+          title: Text('plans_appbar_title'.tr(), style: TextStyle(color: AppColors.textPrimary, fontSize: 20.sp, fontWeight: FontWeight.bold)),
         ),
         body: SafeArea(
           child: SingleChildScrollView(
@@ -39,22 +40,22 @@ class PlansScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _buildSectionTitle('Monthly Fees'),
-                      const MonthlyPlanCard(title: '3 hours / 3 DAYS', subtitle: 'Perfect for socialization', price: '600', isPopular: true),
-                      const MonthlyPlanCard(title: '3 hours / 5 DAYS', subtitle: 'Daily routine building', price: '1000'),
-                      const MonthlyPlanCard(title: '5 hours / 5 DAYS', subtitle: 'Full immersion experience', price: '1500'),
-                      const MonthlyPlanCard(title: '8 hours / 5 DAYS', subtitle: 'Extended care', price: '1750'),
-                      const MonthlyPlanCard(title: 'Full Day / 5 DAYS', subtitle: 'Complete coverage', price: '2000'),
+                      _buildSectionTitle('plans_monthly_fees_title'.tr()),
+                      MonthlyPlanCard(title: 'plans_plan_3h_3d_title'.tr(), subtitle: 'plans_plan_3h_3d_subtitle'.tr(), price: '600', isPopular: true),
+                      MonthlyPlanCard(title: 'plans_plan_3h_5d_title'.tr(), subtitle: 'plans_plan_3h_5d_subtitle'.tr(), price: '1000'),
+                      MonthlyPlanCard(title: 'plans_plan_5h_5d_title'.tr(), subtitle: 'plans_plan_5h_5d_subtitle'.tr(), price: '1500'),
+                      MonthlyPlanCard(title: 'plans_plan_8h_5d_title'.tr(), subtitle: 'plans_plan_8h_5d_subtitle'.tr(), price: '1750'),
+                      MonthlyPlanCard(title: 'plans_plan_fullday_5d_title'.tr(), subtitle: 'plans_plan_fullday_5d_subtitle'.tr(), price: '2000'),
                       SizedBox(height: 16.h),
 
                       // 2. Daily Subscription Fees
-                      _buildSectionTitle('Daily Subscription Fees'),
-                      const DailyPlanTile(icon: Icons.schedule, title: 'One hour', subtitle: 'Quick session', price: '35'),
-                      const DailyPlanTile(icon: Icons.timer, title: '2/3 hours', subtitle: 'Flexible morning', price: '70'),
-                      const DailyPlanTile(icon: Icons.wb_sunny_outlined, title: 'Full Day', subtitle: 'All activities included', price: '150'),
+                      _buildSectionTitle('plans_daily_fees_title'.tr()),
+                      DailyPlanTile(icon: Icons.schedule, title: 'plans_daily_one_hour_title'.tr(), subtitle: 'plans_daily_one_hour_subtitle'.tr(), price: '35'),
+                      DailyPlanTile(icon: Icons.timer, title: 'plans_daily_2_3_hours_title'.tr(), subtitle: 'plans_daily_2_3_hours_subtitle'.tr(), price: '70'),
+                      DailyPlanTile(icon: Icons.wb_sunny_outlined, title: 'plans_daily_fullday_title'.tr(), subtitle: 'plans_daily_fullday_subtitle'.tr(), price: '150'),
                       SizedBox(height: 16.h),
 
-                      _buildSectionTitle('Special Offers/Camps'),
+                      _buildSectionTitle('plans_special_offers_title'.tr()),
                     ],
                   ),
                 ),
@@ -66,19 +67,19 @@ class PlansScreen extends StatelessWidget {
                   padding: EdgeInsets.symmetric(horizontal: 24.w), // بادينج داخلي للسكرول
                   child: Row(
                     children: [
-                      const SpecialOfferCard(
-                        badgeText: 'LIMITED TIME',
-                        title: 'Weekend Offer: 5 Hours',
-                        price: '50 AED',
-                        bgColor: Color(0xFFFFE0B2), // Peach
+                      SpecialOfferCard(
+                        badgeText: 'plans_offer_limited_time_badge'.tr(),
+                        title: 'plans_offer_weekend_title'.tr(),
+                        price: 'plans_offer_weekend_price'.tr(),
+                        bgColor: const Color(0xFFFFE0B2), // Peach
                         bgIcon: Icons.weekend_outlined, // أيقونة الكنبة
                       ),
                       SizedBox(width: 16.w),
-                      const SpecialOfferCard(
-                        badgeText: 'SEASONAL',
-                        title: 'Winter Camp',
-                        price: '900\nAED/Week', // السعر على سطرين زي الصورة
-                        bgColor: Color(0xFFFFECCC), // Light Orange
+                      SpecialOfferCard(
+                        badgeText: 'plans_offer_seasonal_badge'.tr(),
+                        title: 'plans_offer_winter_camp_title'.tr(),
+                        price: 'plans_offer_winter_camp_price'.tr(),
+                        bgColor: const Color(0xFFFFECCC), // Light Orange
                         bgIcon: Icons.ac_unit, // أيقونة ندفة الثلج
                       ),
                       SizedBox(width: 16.w), // مساحة إضافية في الآخر للسكرول
@@ -93,7 +94,7 @@ class PlansScreen extends StatelessWidget {
                   padding: EdgeInsets.symmetric(horizontal: 24.w),
                   child: Center(
                     child: Text(
-                      'Note: Overtime hours will be charged automatically based on daily rates (35 AED/h).\nWorking hours: 6:30 am - 7:00 pm Everyday.',
+                      'plans_note_text'.tr(),
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 10.sp, color: Colors.grey.shade500, fontStyle: FontStyle.italic),
                     ),

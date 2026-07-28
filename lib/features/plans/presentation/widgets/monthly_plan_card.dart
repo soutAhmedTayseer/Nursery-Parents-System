@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -29,7 +30,7 @@ class MonthlyPlanCard extends StatelessWidget {
           if (isPopular) ...[
             Align(
               alignment: Alignment.topRight,
-              child: Text('MOST POPULAR', style: TextStyle(fontSize: 10.sp, fontWeight: FontWeight.bold, color: Colors.orange.shade700)),
+              child: Text('plans_most_popular_badge'.tr(), style: TextStyle(fontSize: 10.sp, fontWeight: FontWeight.bold, color: Colors.orange.shade700)),
             ),
             SizedBox(height: 8.h),
           ],
@@ -43,7 +44,7 @@ class MonthlyPlanCard extends StatelessWidget {
                 children: [
                   Text(price, style: TextStyle(fontSize: 24.sp, fontWeight: FontWeight.w900, color: AppColors.darkGreen)),
                   SizedBox(width: 4.w),
-                  Text('AED', style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+                  Text('common_currency_aed'.tr(), style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
                 ],
               ),
             ],
@@ -61,7 +62,7 @@ class MonthlyPlanCard extends StatelessWidget {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
                 elevation: 0,
               ),
-              child: Text('Select Plan', style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.bold, color: Colors.white)),
+              child: Text('plans_select_plan_button'.tr(), style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.bold, color: Colors.white)),
             ),
           ),
         ],

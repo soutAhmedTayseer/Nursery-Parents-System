@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -27,7 +28,7 @@ class RegisterScreen extends StatelessWidget {
                   Icon(Icons.park, size: 48.w, color: AppColors.primaryGreen),
                   SizedBox(height: 8.h),
                   Text(
-                    'WILDERNESS NURSERY',
+                    'common_brand_name'.tr(),
                     style: TextStyle(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.w900,
@@ -54,7 +55,7 @@ class RegisterScreen extends StatelessWidget {
                     child: Column(
                       children: [
                         Text(
-                          'Create Account',
+                          'register_create_account'.tr(),
                           style: TextStyle(
                             fontSize: 22.sp,
                             fontWeight: FontWeight.bold,
@@ -63,9 +64,9 @@ class RegisterScreen extends StatelessWidget {
                         ),
                         SizedBox(height: 24.h),
 
-                        const CustomTextField(label: 'Full Name', hintText: 'John Doe'),
+                        CustomTextField(label: 'register_full_name_label'.tr(), hintText: 'register_full_name_hint'.tr()),
                         SizedBox(height: 16.h),
-                        const CustomTextField(label: 'Email or Phone', hintText: 'name@domain.com'),
+                        CustomTextField(label: 'register_email_label'.tr(), hintText: 'login_email_hint'.tr()),
                         SizedBox(height: 16.h),
 
                         BlocBuilder<RegisterCubit, RegisterState>(
@@ -74,8 +75,8 @@ class RegisterScreen extends StatelessWidget {
                             return Column(
                               children: [
                                 CustomTextField(
-                                  label: 'Password',
-                                  hintText: '••••••••',
+                                  label: 'login_password_label'.tr(),
+                                  hintText: 'login_password_hint'.tr(),
                                   isObscure: cubit.isPasswordObscure,
                                   suffixIcon: IconButton(
                                     icon: Icon(
@@ -87,8 +88,8 @@ class RegisterScreen extends StatelessWidget {
                                 ),
                                 SizedBox(height: 16.h),
                                 CustomTextField(
-                                  label: 'Confirm Password',
-                                  hintText: '••••••••',
+                                  label: 'register_confirm_password_label'.tr(),
+                                  hintText: 'login_password_hint'.tr(),
                                   isObscure: cubit.isConfirmPasswordObscure,
                                   suffixIcon: IconButton(
                                     icon: Icon(
@@ -115,7 +116,7 @@ class RegisterScreen extends StatelessWidget {
                               elevation: 0,
                             ),
                             child: Text(
-                              'REGISTER',
+                              'register_button'.tr(),
                               style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold, color: Colors.white, letterSpacing: 1.2),
                             ),
                           ),
@@ -134,7 +135,7 @@ class RegisterScreen extends StatelessWidget {
                       const Expanded(child: Divider()),
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 16.w),
-                        child: Text('ALREADY A MEMBER?', style: TextStyle(fontSize: 10.sp, color: Colors.grey)),
+                        child: Text('register_already_member'.tr(), style: TextStyle(fontSize: 10.sp, color: Colors.grey)),
                       ),
                       const Expanded(child: Divider()),
                     ],
@@ -145,7 +146,7 @@ class RegisterScreen extends StatelessWidget {
                       Navigator.pushReplacementNamed(context, AppRoutes.login);
                     },
                     child: Text(
-                      'Login to your account',
+                      'register_login_to_account'.tr(),
                       style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.bold, color: AppColors.primaryGreen),
                     ),
                   ),

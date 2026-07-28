@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -18,11 +19,11 @@ class EnrollmentScreen extends StatelessWidget {
     EmergencyStep(),
   ];
 
-  final List<String> stepTitles = const [
-    'CHILD DETAILS',
-    'MOTHER DETAILS',
-    'FATHER DETAILS',
-    'EMERGENCY INFO',
+  List<String> get stepTitles => [
+    'enrollment_step_child'.tr(),
+    'enrollment_step_mother'.tr(),
+    'enrollment_step_father'.tr(),
+    'enrollment_step_emergency'.tr(),
   ];
 
   @override
@@ -52,7 +53,7 @@ class EnrollmentScreen extends StatelessWidget {
                 },
               ),
               title: Text(
-                'Registration',
+                'enrollment_appbar_title'.tr(),
                 style: TextStyle(color: AppColors.textPrimary, fontSize: 18.sp, fontWeight: FontWeight.bold),
               ),
             ),
@@ -66,7 +67,10 @@ class EnrollmentScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'STEP ${cubit.currentStep + 1} OF ${cubit.totalSteps}',
+                            'enrollment_step_progress'.tr(namedArgs: {
+                              'current': '${cubit.currentStep + 1}',
+                              'total': '${cubit.totalSteps}',
+                            }),
                             style: TextStyle(fontSize: 10.sp, fontWeight: FontWeight.bold, color: Colors.orange.shade700, letterSpacing: 1.5),
                           ),
                           Text(
@@ -116,7 +120,7 @@ class EnrollmentScreen extends StatelessWidget {
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
                               ),
                               child: Text(
-                                'BACK',
+                                'enrollment_back_button'.tr(),
                                 style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.bold, color: AppColors.darkGreen, letterSpacing: 1.2),
                               ),
                             ),
@@ -144,7 +148,7 @@ class EnrollmentScreen extends StatelessWidget {
                               elevation: 0,
                             ),
                             child: Text(
-                              isLastStep ? 'SUBMIT' : 'NEXT STEP',
+                              isLastStep ? 'enrollment_submit_button'.tr() : 'enrollment_next_button'.tr(),
                               style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.bold, color: Colors.white, letterSpacing: 1.2),
                             ),
                           ),

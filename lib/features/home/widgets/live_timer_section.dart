@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -28,7 +29,7 @@ class LiveTimerSection extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                'LIVE SESSION DURATION',
+                'home_live_session_duration'.tr(),
                 style: TextStyle(
                   fontSize: 10.sp,
                   fontWeight: FontWeight.bold,
@@ -56,7 +57,7 @@ class LiveTimerSection extends StatelessWidget {
               ),
               SizedBox(height: 12.h),
               Text(
-                'Currently at Wildwood Nursery',
+                'home_currently_at_nursery'.tr(),
                 style: TextStyle(
                   fontSize: 12.sp,
                   color: AppColors.textSecondary,

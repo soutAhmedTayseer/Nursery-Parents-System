@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -24,7 +25,7 @@ class OutstandingBalanceCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'TOTAL OUTSTANDING BALANCE',
+            'billing_total_outstanding_balance'.tr(),
             style: TextStyle(fontSize: 10.sp, color: Colors.white70, fontWeight: FontWeight.bold, letterSpacing: 1.5),
           ),
           SizedBox(height: 8.h),
@@ -38,7 +39,7 @@ class OutstandingBalanceCard extends StatelessWidget {
               ),
               SizedBox(width: 8.w),
               Text(
-                'AED',
+                'common_currency_aed'.tr(),
                 style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold, color: Colors.white),
               ),
             ],
@@ -56,7 +57,7 @@ class OutstandingBalanceCard extends StatelessWidget {
               ),
               icon: Icon(Icons.payments_outlined, color: AppColors.darkGreen, size: 20.w),
               label: Text(
-                'Pay Now',
+                'billing_pay_now'.tr(),
                 style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.bold, color: AppColors.darkGreen),
               ),
             ),

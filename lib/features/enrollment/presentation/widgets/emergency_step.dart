@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'enrollment_text_field.dart';
@@ -11,9 +12,9 @@ class EmergencyStep extends StatelessWidget {
     return ListView(
       padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 20.h),
       children: [
-        SectionHeader(icon: Icons.medical_services, title: 'Emergency', bgColor: Colors.green.shade800, iconColor: Colors.white),
-        const EnrollmentTextField(label: 'Emergency Name & Relationship', hintText: 'Grandmother - Martha Woods'),
-        const EnrollmentTextField(label: 'Emergency Contact Number', hintText: '+44 7700 900222'),
+        SectionHeader(icon: Icons.medical_services, title: 'enrollment_section_emergency'.tr(), bgColor: Colors.green.shade800, iconColor: Colors.white),
+        EnrollmentTextField(label: 'enrollment_label_emergency_name'.tr(), hintText: 'enrollment_hint_emergency_name'.tr()),
+        EnrollmentTextField(label: 'enrollment_label_emergency_number'.tr(), hintText: 'enrollment_hint_emergency_number'.tr()),
 
         SizedBox(height: 80.h),
         // Footer Logo
@@ -23,7 +24,7 @@ class EmergencyStep extends StatelessWidget {
               Icon(Icons.eco, color: Colors.grey.shade400, size: 48.w),
               SizedBox(height: 8.h),
               Text(
-                  'NATURE-LED REGISTRATION',
+                  'enrollment_footer_nature_led'.tr(),
                   style: TextStyle(fontSize: 12.sp, color: Colors.grey, letterSpacing: 2)
               ),
             ],

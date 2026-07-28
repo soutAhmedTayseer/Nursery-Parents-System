@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../theme/app_colors.dart';
@@ -23,7 +24,7 @@ class SocialAuthButton extends StatelessWidget {
         ),
         icon: Icon(Icons.g_mobiledata, size: 32.w, color: Colors.red),
         label: Text(
-          'Continue with Google',
+          'social_continue_google'.tr(),
           style: TextStyle(
             fontSize: 14.sp,
             fontWeight: FontWeight.bold,

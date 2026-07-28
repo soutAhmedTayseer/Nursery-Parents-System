@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -26,21 +27,21 @@ class SubscriptionDetailsContent extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Winter Camp', style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
+                  Text('billing_current_plan_name'.tr(), style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
                   Container(
                     padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
                     decoration: BoxDecoration(color: Colors.green.shade200, borderRadius: BorderRadius.circular(8.r)),
-                    child: Text('ACTIVE', style: TextStyle(fontSize: 10.sp, fontWeight: FontWeight.bold, color: AppColors.darkGreen)),
+                    child: Text('common_active_badge'.tr(), style: TextStyle(fontSize: 10.sp, fontWeight: FontWeight.bold, color: AppColors.darkGreen)),
                   ),
                 ],
               ),
               SizedBox(height: 4.h),
-              Text('5h / 5 Days per week', style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary)),
+              Text('billing_plan_duration_label'.tr(), style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary)),
               SizedBox(height: 24.h),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Next Renewal', style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary)),
+                  Text('billing_next_renewal_label'.tr(), style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary)),
                   Text('Nov 01, 2023', style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
                 ],
               ),

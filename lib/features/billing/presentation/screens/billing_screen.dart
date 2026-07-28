@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -40,18 +41,18 @@ class BillingScreen extends StatelessWidget {
                     SizedBox(height: 24.h),
 
                     // 3. قسم الاشتراك
-                    const ExpandableSectionCard(
-                      title: 'Subscription Details',
+                    ExpandableSectionCard(
+                      title: 'billing_subscription_details_title'.tr(),
                       icon: Icons.calendar_today_outlined,
-                      content: SubscriptionDetailsContent(),
+                      content: const SubscriptionDetailsContent(),
                     ),
                     SizedBox(height: 24.h),
 
                     // 4. قسم الغرامات
-                    const ExpandableSectionCard(
-                      title: 'Extra Hours Penalty Log',
+                    ExpandableSectionCard(
+                      title: 'billing_extra_hours_title'.tr(),
                       icon: Icons.timer_outlined,
-                      content: ExtraHoursLogContent(),
+                      content: const ExtraHoursLogContent(),
                     ),
 
                     SizedBox(height: 100.h), // لتفادي الـ Bottom Nav

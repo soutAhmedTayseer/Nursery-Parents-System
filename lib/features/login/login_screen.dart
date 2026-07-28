@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -28,7 +29,7 @@ class LoginScreen extends StatelessWidget {
                   Icon(Icons.park, size: 48.w, color: AppColors.primaryGreen), // Placeholder for Tree icon
                   SizedBox(height: 8.h),
                   Text(
-                    'WILDERNESS NURSERY',
+                    'common_brand_name'.tr(),
                     style: TextStyle(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.w900,
@@ -56,7 +57,7 @@ class LoginScreen extends StatelessWidget {
                     child: Column(
                       children: [
                         Text(
-                          'Welcome Back',
+                          'login_welcome_back'.tr(),
                           style: TextStyle(
                             fontSize: 22.sp,
                             fontWeight: FontWeight.bold,
@@ -65,7 +66,7 @@ class LoginScreen extends StatelessWidget {
                         ),
                         SizedBox(height: 8.h),
                         Text(
-                          'Manage your child\'s journey through the wild',
+                          'login_subtitle'.tr(),
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 12.sp,
@@ -75,9 +76,9 @@ class LoginScreen extends StatelessWidget {
                         SizedBox(height: 32.h),
 
                         // Inputs
-                        const CustomTextField(
-                          label: 'Email or Phone Number',
-                          hintText: 'name@domain.com',
+                        CustomTextField(
+                          label: 'login_email_label'.tr(),
+                          hintText: 'login_email_hint'.tr(),
                         ),
                         SizedBox(height: 20.h),
 
@@ -85,8 +86,8 @@ class LoginScreen extends StatelessWidget {
                           builder: (context, state) {
                             final cubit = context.read<LoginCubit>();
                             return CustomTextField(
-                              label: 'Password',
-                              hintText: '••••••••',
+                              label: 'login_password_label'.tr(),
+                              hintText: 'login_password_hint'.tr(),
                               isObscure: cubit.isPasswordObscure,
                               suffixIcon: IconButton(
                                 icon: Icon(
@@ -119,7 +120,7 @@ class LoginScreen extends StatelessWidget {
                               elevation: 0,
                             ),
                             child: Text(
-                              'LOGIN',
+                              'login_button'.tr(),
                               style: TextStyle(
                                 fontSize: 16.sp,
                                 fontWeight: FontWeight.bold,
@@ -135,7 +136,7 @@ class LoginScreen extends StatelessWidget {
                         TextButton(
                           onPressed: () {},
                           child: Text(
-                            'Forgot Password?',
+                            'login_forgot_password'.tr(),
                             style: TextStyle(
                               fontSize: 12.sp,
                               color: AppColors.brownLink,
@@ -159,7 +160,7 @@ class LoginScreen extends StatelessWidget {
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 16.w),
                         child: Text(
-                          'NEW HERE?',
+                          'login_new_here'.tr(),
                           style: TextStyle(fontSize: 10.sp, color: Colors.grey),
                         ),
                       ),
@@ -173,7 +174,7 @@ class LoginScreen extends StatelessWidget {
                       Navigator.pushReplacementNamed(context, AppRoutes.register);
                     },
                     child: Text(
-                      'Join the Wilderness Family',
+                      'login_join_family'.tr(),
                       style: TextStyle(
                         fontSize: 14.sp,
                         fontWeight: FontWeight.bold,

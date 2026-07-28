@@ -1,11 +1,21 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import 'core/routes/app_router.dart';
 import 'core/routes/app_routes.dart';
 
-void bootstrap() {
+Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(MyApp(appRouter: AppRouter()));
+  await EasyLocalization.ensureInitialized();
+  runApp(
+    EasyLocalization(
+      supportedLocales: const [Locale('en'), Locale('ar')],
+      path: 'assets/translations',
+      fallbackLocale: const Locale('en'),
+      child: MyApp(appRouter: AppRouter()),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -22,8 +32,10 @@ class MyApp extends StatelessWidget {
       builder: (_, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Kiddie Jungle',
-
+          title: 'app_title'.tr(),
+          localizationsDelegates: context.localizationDelegates,
+          supportedLocales: context.supportedLocales,
+          locale: context.locale,
           theme: ThemeData(
             colorScheme: ColorScheme.fromSeed(
               seedColor: const Color(0xFFFCF9F4),
@@ -31,7 +43,6 @@ class MyApp extends StatelessWidget {
             useMaterial3: true,
             fontFamily: 'Nunito',
           ),
-
           onGenerateRoute: appRouter.generateRoute,
           initialRoute: AppRoutes.splash,
         );
