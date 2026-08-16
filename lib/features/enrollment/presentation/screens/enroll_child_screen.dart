@@ -2,6 +2,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../core/di/injection.dart';
+import '../../../../core/network/api_error_message.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../cubit/enrollment_cubit.dart';
 import '../cubit/enrollment_state.dart';
@@ -29,12 +31,34 @@ class EnrollmentScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => EnrollmentCubit(),
-      child: BlocBuilder<EnrollmentCubit, EnrollmentState>(
+      create: (context) => sl<EnrollmentCubit>(),
+      child: BlocConsumer<EnrollmentCubit, EnrollmentState>(
+        listener: (context, state) {
+          if (state is EnrollmentSuccess) {
+            // Pops back to the home screen, which reloads on return via its
+            // own `load()` — see MainLayoutScreen — so the new (pending)
+            // child appears in the selector without a manual refresh here.
+            Navigator.pop(context);
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('enrollment_submit_success'.tr())),
+            );
+          } else if (state is EnrollmentValidationError) {
+            ScaffoldMessenger.of(context)
+              ..hideCurrentSnackBar()
+              ..showSnackBar(SnackBar(content: Text(state.message.tr())));
+          } else if (state is EnrollmentSubmitError) {
+            ScaffoldMessenger.of(context)
+              ..hideCurrentSnackBar()
+              ..showSnackBar(
+                SnackBar(content: Text(apiErrorMessage(state.exception))),
+              );
+          }
+        },
         builder: (context, state) {
           final cubit = context.read<EnrollmentCubit>();
           bool isLastStep = cubit.currentStep == cubit.totalSteps - 1;
           bool isFirstStep = cubit.currentStep == 0;
+          bool isSubmitting = state is EnrollmentSubmitting;
 
           return Scaffold(
             backgroundColor: Colors.white,
@@ -135,22 +159,30 @@ class EnrollmentScreen extends StatelessWidget {
                         child: SizedBox(
                           height: 56.h,
                           child: ElevatedButton(
-                            onPressed: () {
-                              if (isLastStep) {
-                                Navigator.pop(context);
-                              } else {
-                                cubit.nextStep();
-                              }
-                            },
+                            onPressed: isSubmitting
+                                ? null
+                                : () {
+                                    if (isLastStep) {
+                                      cubit.submit();
+                                    } else {
+                                      cubit.nextStep();
+                                    }
+                                  },
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppColors.darkGreen,
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
                               elevation: 0,
                             ),
-                            child: Text(
-                              isLastStep ? 'enrollment_submit_button'.tr() : 'enrollment_next_button'.tr(),
-                              style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.bold, color: Colors.white, letterSpacing: 1.2),
-                            ),
+                            child: isSubmitting
+                                ? SizedBox(
+                                    width: 20.w,
+                                    height: 20.w,
+                                    child: const CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                                  )
+                                : Text(
+                                    isLastStep ? 'enrollment_submit_button'.tr() : 'enrollment_next_button'.tr(),
+                                    style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.bold, color: Colors.white, letterSpacing: 1.2),
+                                  ),
                           ),
                         ),
                       ),

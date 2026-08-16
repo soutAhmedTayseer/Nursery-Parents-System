@@ -7,11 +7,18 @@ class EnrollmentTextField extends StatelessWidget {
   final String hintText;
   final bool isHighlight;
 
+  /// Optional so display-only call sites (the two parent-info steps, which
+  /// send nothing — see G12) are unchanged. Additive per root `AGENTS.md` §5.
+  final TextEditingController? controller;
+  final TextInputType? keyboardType;
+
   const EnrollmentTextField({
     super.key,
     required this.label,
     required this.hintText,
     this.isHighlight = false,
+    this.controller,
+    this.keyboardType,
   });
 
   @override
@@ -32,6 +39,8 @@ class EnrollmentTextField extends StatelessWidget {
           ),
           SizedBox(height: 10.h),
           TextField(
+            controller: controller,
+            keyboardType: keyboardType,
             maxLines: isHighlight ? 3 : 1,
             style: TextStyle(
               fontSize: 16.sp,
