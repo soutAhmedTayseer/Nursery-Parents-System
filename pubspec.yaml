@@ -40,6 +40,7 @@ dependencies:
   nursery_shared:
     path: ../packages/nursery_shared
   easy_localization: ^3.0.8
+  get_it: ^8.0.3
 
 dev_dependencies:
   flutter_test:
@@ -52,6 +53,12 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
   shared_preferences: ^2.5.5
+  bloc_test: ^10.0.0
+  mocktail: ^1.0.4
+  # Test-only. Api*Repository tests stub dio's HttpClientAdapter to reply
+  # without a socket. Nothing under lib/ imports it — feature code goes through
+  # ApiClient and never touches dio directly (root AGENTS.md §7).
+  dio: ^5.7.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
