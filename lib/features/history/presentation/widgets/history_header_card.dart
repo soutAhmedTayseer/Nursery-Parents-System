@@ -3,12 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../home/data/models/kid_home_info.dart';
+import '../../data/models/month_label.dart';
 import '../cubit/history_cubit.dart';
+import '../cubit/history_state.dart';
 
 class HistoryHeaderCard extends StatelessWidget {
   const HistoryHeaderCard({super.key});
 
-  // دالة لفتح الـ Animated Bottom Sheet لاختيار الشهر
   void _showMonthPicker(BuildContext context, HistoryCubit cubit) {
     showModalBottomSheet(
       context: context,
@@ -33,12 +35,12 @@ class HistoryHeaderCard extends StatelessWidget {
               ),
               SizedBox(height: 16.h),
               // قائمة الشهور
-              ...cubit.months.map((month) {
+              ...cubit.availableMonths.map((month) {
                 bool isSelected = month == cubit.selectedMonth;
                 return ListTile(
                   contentPadding: EdgeInsets.symmetric(horizontal: 32.w),
                   title: Text(
-                    month,
+                    monthLabel(month),
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
@@ -52,7 +54,7 @@ class HistoryHeaderCard extends StatelessWidget {
                     Navigator.pop(context); // قفل الشيت بعد الاختيار بانيميشن
                   },
                 );
-              }).toList(),
+              }),
               SizedBox(height: 20.h),
             ],
           ),
@@ -63,8 +65,22 @@ class HistoryHeaderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.watch<HistoryCubit>();
+    return BlocBuilder<HistoryCubit, HistoryState>(
+      builder: (context, state) {
+        if (state is! HistoryLoaded) return const SizedBox();
+        final cubit = context.read<HistoryCubit>();
+        return _card(context, cubit, state.kids, state.selectedKid, state.selectedMonth);
+      },
+    );
+  }
 
+  Widget _card(
+    BuildContext context,
+    HistoryCubit cubit,
+    List<KidHomeInfo> kids,
+    KidHomeInfo selected,
+    String selectedMonth,
+  ) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
       decoration: BoxDecoration(
@@ -105,7 +121,7 @@ class HistoryHeaderCard extends StatelessWidget {
                   child: Row(
                     children: [
                       Text(
-                        cubit.selectedMonth,
+                        monthLabel(selectedMonth),
                         style: TextStyle(
                           fontSize: 18.sp,
                           fontWeight: FontWeight.bold,
@@ -122,42 +138,43 @@ class HistoryHeaderCard extends StatelessWidget {
           ),
 
           // 2. Child Avatar Selector (PopupMenuButton)
-          PopupMenuButton<Map<String, String>>(
+          PopupMenuButton<String>(
+            enabled: kids.length > 1,
             offset: const Offset(0, 56),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
             color: Colors.white,
             elevation: 4,
-            onSelected: (selectedChild) {
-              cubit.changeChild(selectedChild);
-            },
+            onSelected: cubit.changeChild,
             itemBuilder: (context) {
-              return cubit.childrenList.map((child) {
-                return PopupMenuItem<Map<String, String>>(
-                  value: child,
-                  child: Row(
-                    children: [
-                      CircleAvatar(
-                        radius: 16.r,
-                        backgroundColor: Colors.green.shade50,
-                        backgroundImage: AssetImage(child['image'] ?? ''),
-                        onBackgroundImageError: (_, __) {},
-                        child: child['image'] == null || child['image']!.isEmpty
-                            ? Icon(Icons.face, size: 20.w, color: AppColors.darkGreen)
-                            : null,
-                      ),
-                      SizedBox(width: 12.w),
-                      Text(
-                        child['name'] ?? '',
-                        style: TextStyle(
-                          fontSize: 14.sp,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.textPrimary,
+              return kids
+                  .map((info) => PopupMenuItem<String>(
+                        value: info.kid.id,
+                        child: Row(
+                          children: [
+                            CircleAvatar(
+                              radius: 16.r,
+                              backgroundColor: Colors.green.shade50,
+                              backgroundImage: info.kid.photoUrl.isEmpty
+                                  ? null
+                                  : NetworkImage(info.kid.photoUrl),
+                              onBackgroundImageError: (_, __) {},
+                              child: info.kid.photoUrl.isEmpty
+                                  ? Icon(Icons.face, size: 20.w, color: AppColors.darkGreen)
+                                  : null,
+                            ),
+                            SizedBox(width: 12.w),
+                            Text(
+                              info.kid.fullName,
+                              style: TextStyle(
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.textPrimary,
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-                    ],
-                  ),
-                );
-              }).toList();
+                      ))
+                  .toList();
             },
             child: Container(
               padding: EdgeInsets.all(2.w),
@@ -168,9 +185,10 @@ class HistoryHeaderCard extends StatelessWidget {
               child: CircleAvatar(
                 radius: 24.r,
                 backgroundColor: Colors.green.shade50,
-                backgroundImage: AssetImage(cubit.selectedChild['image'] ?? ''),
+                backgroundImage:
+                    selected.kid.photoUrl.isEmpty ? null : NetworkImage(selected.kid.photoUrl),
                 onBackgroundImageError: (_, __) {},
-                child: cubit.selectedChild['image'] == null || cubit.selectedChild['image']!.isEmpty
+                child: selected.kid.photoUrl.isEmpty
                     ? Icon(Icons.face, size: 28.w, color: AppColors.darkGreen)
                     : null,
               ),

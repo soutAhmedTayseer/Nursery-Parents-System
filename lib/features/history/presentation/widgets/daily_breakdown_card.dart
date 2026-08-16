@@ -5,7 +5,11 @@ import '../../../../core/theme/app_colors.dart';
 
 class DailyBreakdownCard extends StatelessWidget {
   final String date;
-  final String sessionType;
+
+  /// Optional: the attendance contract has no session-type label (morning
+  /// only / full day), so a day derived from `GET /kids/{id}/attendance`
+  /// omits it rather than guessing one from the hours.
+  final String? sessionType;
   final String clockIn;
   final String clockOut;
   final String totalTime;
@@ -14,7 +18,7 @@ class DailyBreakdownCard extends StatelessWidget {
   const DailyBreakdownCard({
     super.key,
     required this.date,
-    required this.sessionType,
+    this.sessionType,
     required this.clockIn,
     required this.clockOut,
     required this.totalTime,
@@ -47,8 +51,10 @@ class DailyBreakdownCard extends StatelessWidget {
                 ),
             ],
           ),
-          SizedBox(height: 4.h),
-          Text(sessionType, style: TextStyle(fontSize: 12.sp, color: const Color(0xFFB07846), fontWeight: FontWeight.bold)),
+          if (sessionType != null) ...[
+            SizedBox(height: 4.h),
+            Text(sessionType!, style: TextStyle(fontSize: 12.sp, color: const Color(0xFFB07846), fontWeight: FontWeight.bold)),
+          ],
 
           SizedBox(height: 24.h),
 
