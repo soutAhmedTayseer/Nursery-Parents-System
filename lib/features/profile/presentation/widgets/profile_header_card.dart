@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../cubit/profile_cubit.dart';
+import '../cubit/profile_state.dart';
 import 'edit_profile_dialog.dart';
 
 class ProfileHeaderCard extends StatelessWidget {
@@ -11,9 +12,22 @@ class ProfileHeaderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String userName = 'Elena Rodriguez';
-    String userEmail = 'elena.rod@example.com';
+    // Watches so the card repaints after an edit saves. It reads the cubit's
+    // `guardian` field rather than the state, because an edit or a logout in
+    // flight is not a ProfileLoaded state and would otherwise blank the card.
+    return BlocBuilder<ProfileCubit, ProfileState>(
+      builder: (context, state) {
+        final guardian = context.read<ProfileCubit>().guardian;
+        // Empty rather than a placeholder name: showing someone else's details
+        // while the real ones load is worse than showing none.
+        final userName = guardian?.fullName ?? '';
+        final userEmail = guardian?.email ?? '';
+        return _card(context, userName, userEmail);
+      },
+    );
+  }
 
+  Widget _card(BuildContext context, String userName, String userEmail) {
     return Container(
       padding: EdgeInsets.all(20.w),
       decoration: BoxDecoration(
@@ -31,7 +45,12 @@ class ProfileHeaderCard extends StatelessWidget {
                 context: context,
                 builder: (_) => BlocProvider.value(
                   value: context.read<ProfileCubit>(),
-                  child: EditProfileDialog(currentName: userName, currentEmail: userEmail),
+                  child: EditProfileDialog(
+                    currentName: userName,
+                    currentEmail: userEmail,
+                    currentPhone:
+                        context.read<ProfileCubit>().guardian?.phone ?? '',
+                  ),
                 ),
               );
             },

@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../core/network/api_error_message.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../cubit/profile_cubit.dart';
 import '../cubit/profile_state.dart';
@@ -9,8 +10,14 @@ import '../cubit/profile_state.dart';
 class EditProfileDialog extends StatefulWidget {
   final String currentName;
   final String currentEmail;
+  final String currentPhone;
 
-  const EditProfileDialog({super.key, required this.currentName, required this.currentEmail});
+  const EditProfileDialog({
+    super.key,
+    required this.currentName,
+    required this.currentEmail,
+    required this.currentPhone,
+  });
 
   @override
   State<EditProfileDialog> createState() => _EditProfileDialogState();
@@ -26,7 +33,7 @@ class _EditProfileDialogState extends State<EditProfileDialog> {
     super.initState();
     nameController = TextEditingController(text: widget.currentName);
     emailController = TextEditingController(text: widget.currentEmail);
-    phoneController = TextEditingController(text: "+971 50 000 0000"); // قيمة مبدئية
+    phoneController = TextEditingController(text: widget.currentPhone);
   }
 
   @override
@@ -89,6 +96,13 @@ class _EditProfileDialogState extends State<EditProfileDialog> {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text('profile_update_success_message'.tr()), backgroundColor: Colors.green),
                   );
+                } else if (state is ProfileEditError) {
+                  // The dialog stays open so the typed values are not lost.
+                  ScaffoldMessenger.of(context)
+                    ..hideCurrentSnackBar()
+                    ..showSnackBar(
+                      SnackBar(content: Text(apiErrorMessage(state.exception))),
+                    );
                 }
               },
               builder: (context, state) {

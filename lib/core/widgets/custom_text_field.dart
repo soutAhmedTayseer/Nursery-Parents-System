@@ -8,12 +8,20 @@ class CustomTextField extends StatelessWidget {
   final bool isObscure;
   final Widget? suffixIcon;
 
+  /// Optional so the fields that only ever display keep their old call sites
+  /// unchanged. Added rather than forking a second text field — see root
+  /// `AGENTS.md` §5.
+  final TextEditingController? controller;
+  final TextInputType? keyboardType;
+
   const CustomTextField({
     super.key,
     required this.label,
     required this.hintText,
     this.isObscure = false,
     this.suffixIcon,
+    this.controller,
+    this.keyboardType,
   });
 
   @override
@@ -32,6 +40,8 @@ class CustomTextField extends StatelessWidget {
         ),
         SizedBox(height: 8.h),
         TextField(
+          controller: controller,
+          keyboardType: keyboardType,
           obscureText: isObscure,
           decoration: InputDecoration(
             hintText: hintText,

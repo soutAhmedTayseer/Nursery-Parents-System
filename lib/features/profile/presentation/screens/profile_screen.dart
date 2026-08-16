@@ -2,6 +2,9 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../core/di/injection.dart';
+import '../../../../core/network/api_error_message.dart';
+import '../../../../core/routes/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../cubit/profile_cubit.dart';
 import '../cubit/profile_state.dart';
@@ -17,8 +20,33 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => ProfileCubit(),
-      child: BlocBuilder<ProfileCubit, ProfileState>(
+      create: (context) => sl<ProfileCubit>()..load(),
+      child: BlocConsumer<ProfileCubit, ProfileState>(
+        listener: (context, state) {
+          if (state is ProfileLogoutSuccess) {
+            // Clears the stack: "back" after logging out must not land on a
+            // signed-in screen.
+            Navigator.pushNamedAndRemoveUntil(
+              context,
+              AppRoutes.login,
+              (route) => false,
+            );
+          } else if (state is ProfileError) {
+            // The screen reserves no space for an inline error, so this is a
+            // snackbar with the retry attached rather than a new layout.
+            ScaffoldMessenger.of(context)
+              ..hideCurrentSnackBar()
+              ..showSnackBar(
+                SnackBar(
+                  content: Text(apiErrorMessage(state.exception)),
+                  action: SnackBarAction(
+                    label: 'common_retry'.tr(),
+                    onPressed: context.read<ProfileCubit>().load,
+                  ),
+                ),
+              );
+          }
+        },
         builder: (context, state) {
           return Scaffold(
             backgroundColor: AppColors.background,
