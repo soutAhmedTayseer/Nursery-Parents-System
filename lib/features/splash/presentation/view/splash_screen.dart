@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lottie/lottie.dart';
+import '../../../../core/di/injection.dart';
 import '../../../../core/routes/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../cubit/splash_cubit.dart';
@@ -13,11 +14,13 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => SplashCubit()..executeSplashTimer(),
+      create: (context) => sl<SplashCubit>()..executeSplashTimer(),
       child: BlocListener<SplashCubit, SplashState>(
         listener: (context, state) {
           if (state is SplashNavigateToLogin) {
             Navigator.pushReplacementNamed(context, AppRoutes.login);
+          } else if (state is SplashNavigateToHome) {
+            Navigator.pushReplacementNamed(context, AppRoutes.mainLayout);
           }
         },
         child: Scaffold(
