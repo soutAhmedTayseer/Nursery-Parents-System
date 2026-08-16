@@ -165,5 +165,49 @@
   "profile_whatsapp_title": "مدير الواتساب",
   "profile_whatsapp_subtitle": "تحديثات نصية سريعة مع الفريق",
   "profile_working_hours_title": "ساعات العمل",
-  "profile_working_hours_subtitle": "6:30 صباحاً - 7:00 مساءً (الإثنين - الجمعة)"
+  "profile_working_hours_subtitle": "6:30 صباحاً - 7:00 مساءً (الإثنين - الجمعة)",
+
+  "common_retry": "إعادة المحاولة",
+
+  "history_no_kids": "سجل طفلاً لرؤية سجل حضوره.",
+  "history_no_sessions_this_month": "لا توجد جلسات مسجلة هذا الشهر.",
+
+  "enrollment_error_missing_child_name": "أدخل اسم الطفل.",
+  "enrollment_error_invalid_dob": "أدخل تاريخ الميلاد بصيغة mm/dd/yyyy.",
+  "enrollment_error_missing_emergency": "أدخل اسم ورقم هاتف جهة اتصال للطوارئ.",
+  "enrollment_submit_success": "تم إرسال طلب التسجيل — ستراجعه الحضانة قريباً.",
+
+  "billing_no_kids": "سجل طفلاً لرؤية فواتيره.",
+  "billing_no_active_plan": "لا توجد باقة نشطة لهذا الطفل.",
+  "billing_no_extra_hours": "لا توجد رسوم ساعات إضافية هذا الشهر.",
+  "billing_no_renewal_date": "لا يوجد تاريخ تجديد",
+  "billing_base_fee": "الرسوم الأساسية: {amount} {currency}",
+  "billing_overtime_hours": "{hours} ساعة إضافية",
+  "billing_overtime_calculation": "الحساب: {hours} ساعة × {rate} {currency}",
+  "billing_status_paid": "مدفوع",
+
+  "home_next_activity_label": "التالي",
+  "home_not_at_nursery": "غير مسجل حضور الآن",
+  "home_no_active_plan": "لا توجد باقة نشطة",
+  "home_subscription_no_expiry": "بدون تاريخ انتهاء",
+  "home_subscription_renewal": "التجديد خلال {days} يوم",
+  "home_hours_remaining": "{hours} ساعة متبقية",
+  "home_live_updates_empty": "لم يتم إعداد روتين اليوم بعد.",
+
+  "plans_empty": "لا توجد باقات متاحة حالياً.",
+  "plans_subtitle_hours_days": "{hours} ساعات يومياً، {days} أيام أسبوعياً",
+  "plans_subtitle_full_day": "يوم كامل، {days} أيام أسبوعياً",
+  "plans_offer_default_badge": "عرض",
+
+  "error_unexpected": "حدث خطأ ما. برجاء المحاولة مرة أخرى.",
+  "error_network": "لا يوجد اتصال. تحقق من الشبكة وحاول مرة أخرى.",
+  "error_server": "حدثت مشكلة في الخادم. برجاء المحاولة بعد قليل.",
+  "error_validation": "برجاء مراجعة البيانات التي أدخلتها.",
+  "error_invalid_credentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+  "error_unauthorized": "انتهت جلستك. برجاء تسجيل الدخول مرة أخرى.",
+  "error_not_a_guardian": "هذا الحساب ليس حساب ولي أمر.",
+  "error_email_already_exists": "يوجد حساب بالفعل بهذا البريد الإلكتروني.",
+  "error_password_mismatch": "كلمتا المرور غير متطابقتين.",
+  "error_guardian_not_found": "لم نتمكن من العثور على هذا الحساب.",
+  "error_kid_not_found": "لم نتمكن من العثور على هذا الطفل."
 }

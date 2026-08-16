@@ -14,4 +14,15 @@ class AppColors {
 
   static const Color darkGreen = Color(0xFF2E6135);
   static const Color lightOrange = Color(0xFFF6D8C2);
+
+  /// Card backgrounds for the special-offer carousel, cycled by position.
+  ///
+  /// The contract deliberately stores no colour on a `Plan` (contract §2) —
+  /// those are design tokens, so they live here. Cycling by position means an
+  /// offer the nursery adds later still gets a colour instead of rendering
+  /// blank.
+  static const List<Color> offerPalette = [
+    Color(0xFFFFE0B2), // peach
+    Color(0xFFFFECCC), // light orange
+  ];
 }

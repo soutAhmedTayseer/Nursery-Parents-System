@@ -165,5 +165,49 @@
   "profile_whatsapp_title": "WhatsApp Manager",
   "profile_whatsapp_subtitle": "Quick text updates with the team",
   "profile_working_hours_title": "Working Hours",
-  "profile_working_hours_subtitle": "6:30am - 7:00pm (Mon - Fri)"
+  "profile_working_hours_subtitle": "6:30am - 7:00pm (Mon - Fri)",
+
+  "common_retry": "Retry",
+
+  "history_no_kids": "Enrol a child to see their attendance.",
+  "history_no_sessions_this_month": "No sessions recorded this month.",
+
+  "enrollment_error_missing_child_name": "Enter the child's name.",
+  "enrollment_error_invalid_dob": "Enter the date of birth as mm/dd/yyyy.",
+  "enrollment_error_missing_emergency": "Enter an emergency contact name and number.",
+  "enrollment_submit_success": "Enrolment sent — the nursery will review it shortly.",
+
+  "billing_no_kids": "Enrol a child to see their billing.",
+  "billing_no_active_plan": "No active plan for this child.",
+  "billing_no_extra_hours": "No extra-hours charges this month.",
+  "billing_no_renewal_date": "No renewal date",
+  "billing_base_fee": "Base fee: {amount} {currency}",
+  "billing_overtime_hours": "{hours}h Overtime",
+  "billing_overtime_calculation": "Calculation: {hours}h x {rate} {currency}",
+  "billing_status_paid": "Paid",
+
+  "home_next_activity_label": "NEXT UP",
+  "home_not_at_nursery": "Not checked in right now",
+  "home_no_active_plan": "No active plan",
+  "home_subscription_no_expiry": "No expiry set",
+  "home_subscription_renewal": "Renewal in {days} days",
+  "home_hours_remaining": "{hours}h remaining",
+  "home_live_updates_empty": "The day's routine hasn't been set up yet.",
+
+  "plans_empty": "No plans are available right now.",
+  "plans_subtitle_hours_days": "{hours} hours a day, {days} days a week",
+  "plans_subtitle_full_day": "Full day, {days} days a week",
+  "plans_offer_default_badge": "OFFER",
+
+  "error_unexpected": "Something went wrong. Please try again.",
+  "error_network": "No connection. Check your network and try again.",
+  "error_server": "The server had a problem. Please try again shortly.",
+  "error_validation": "Please check the details you entered.",
+  "error_invalid_credentials": "Wrong email or password.",
+  "error_unauthorized": "Your session has ended. Please sign in again.",
+  "error_not_a_guardian": "This account is not a parent account.",
+  "error_email_already_exists": "An account already uses this email.",
+  "error_password_mismatch": "The two passwords do not match.",
+  "error_guardian_not_found": "We could not find this account.",
+  "error_kid_not_found": "We could not find this child."
 }
